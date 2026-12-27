@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Matrix Rain Live Wallpaper</title>
+  <meta name="description" content="Privacy Policy for Matrix Rain — 100% Free and Open Source live wallpaper. Zero data collection, zero analytics, zero permissions.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    html, body {
+      overflow-y: auto !important;
+      height: auto !important;
+      min-height: 100vh;
+    }
+
+    body.hud-hidden {
+      cursor: default !important;
+    }
+
+    .navbar {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 2rem;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 100%);
+    }
+
+    .terminal-symbol {
+      color: var(--matrix-green);
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-shadow: 0 0 10px rgba(0, 255, 102, 0.7);
+    }
+
+    .logo-text {
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+    }
+
+    .accent {
+      color: var(--matrix-green);
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.95rem;
+      background: rgba(8, 16, 11, 0.75);
+      border: 1px solid rgba(0, 255, 102, 0.28);
+      border-radius: 9999px;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-family: var(--font-mono);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-links a:hover {
+      background: rgba(0, 255, 102, 0.15);
+      border-color: var(--matrix-green);
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(0, 255, 102, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .privacy-container {
+      position: relative;
+      z-index: 10;
+      max-width: 800px;
+      margin: 2rem auto 4rem;
+      padding: 2.5rem;
+      line-height: 1.7;
+      background: rgba(8, 16, 11, 0.88);
+      border: 1px solid rgba(0, 255, 102, 0.28);
+      border-radius: 12px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+    }
+
+    .privacy-container h1 {
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+      color: var(--matrix-green);
+      text-shadow: 0 0 10px rgba(0, 255, 102, 0.5);
+    }
+
+    .privacy-container h2 {
+      font-size: 1.4rem;
+      margin-top: 2rem;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+
+    .privacy-container p, .privacy-container li {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .privacy-container ul {
+      padding-left: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 1rem 1.25rem;
+      }
+      .privacy-container {
+        margin: 1.5rem 1rem 3rem;
+        padding: 1.5rem;
+      }
+      .privacy-container h1 {
+        font-size: 1.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="matrix-canvas"></canvas>
+
+  <header class="navbar">
+    <div class="logo-container">
+      <a href="index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 0.6rem;">
+        <span class="terminal-symbol">&gt;_</span>
+        <span class="logo-text">matrixrain</span>
+      </a>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html">← Back to App</a>
+    </nav>
+  </header>
+
+  <main class="privacy-container">
+    <h1>Privacy Policy</h1>
+    <p>Last updated: October 2026</p>
+
+    <h2>1. Overview</h2>
+    <p>
+      The <strong>Matrix Rain</strong> application respects and protects your privacy. This policy outlines our complete lack of data collection and our privacy-first design principles.
+    </p>
+
+    <h2>2. Data Collection and Usage</h2>
+    <p>
+      <strong>Matrix Rain does not collect, store, transmit, or share any personal data or usage analytics.</strong>
+    </p>
+    <ul>
+      <li><strong>No Analytics:</strong> We do not use Google Analytics, Firebase Analytics, Sentry, Mixpanel, or any third-party tracking SDKs.</li>
+      <li><strong>No Ads:</strong> We do not serve advertising or integrate any advertising networks.</li>
+      <li><strong>No Internet Permission:</strong> The application does not request the <code>android.permission.INTERNET</code> permission.</li>
+    </ul>
+
+    <h2>3. Permissions</h2>
+    <p>
+      Matrix Rain operates as an Android Live Wallpaper service (<code>android.service.wallpaper.WallpaperService</code>). It requires only the standard permissions strictly necessary to display graphics on your home screen.
+    </p>
+
+    <h2>4. Open Source Transparency</h2>
+    <p>
+      The complete source code for Matrix Rain is available for public audit and verification at:
+      <br>
+      <a href="https://github.com/kushchou/matrixrain" target="_blank" rel="noopener" style="color: var(--matrix-green);">https://github.com/kushchou/matrixrain</a>
+    </p>
+
+    <h2>5. Contact</h2>
+    <p>
+      If you have questions regarding this Privacy Policy, please open an issue on the GitHub repository or contact the project maintainer.
+    </p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

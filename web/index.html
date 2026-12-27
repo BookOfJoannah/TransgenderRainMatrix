@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>matrixrain — Authentic Digital Rain</title>
+  <meta name="description" content="Authentic, battery-optimized Matrix digital code rain live wallpaper for Android. 100% Free and Open Source on F-Droid.">
+  <meta name="keywords" content="matrix rain, live wallpaper, android live wallpaper, foss, f-droid, matrix code, digital rain">
+  
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://matrixrain.app/">
+  <meta property="og:title" content="matrixrain">
+  <meta property="og:description" content="Authentic Matrix digital code rain live wallpaper for Android.">
+  <meta property="og:image" content="https://matrixrain.app/assets/og-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="matrixrain">
+  <meta name="twitter:description" content="Authentic Matrix digital code rain live wallpaper for Android.">
+  <meta name="twitter:image" content="https://matrixrain.app/assets/og-preview.png">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Full-Screen Living Digital Rain Canvas -->
+  <canvas id="matrix-canvas"></canvas>
+
+  <!-- Minimalist HUD Overlay (Auto-hides on inactivity) -->
+  <header class="hud-top">
+    <div class="hud-brand">
+      <span class="prompt">&gt;_</span>
+      <span class="brand-title">matrixrain</span>
+    </div>
+
+    <nav class="hud-actions">
+      <a href="https://github.com/kushchou/matrixrain" target="_blank" rel="noopener" class="hud-btn" title="View Source on GitHub">
+        <svg class="hud-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="width: 15px; height: 15px; min-width: 15px; max-width: 15px;">
+          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+        </svg>
+        <span>GitHub</span>
+      </a>
+    </nav>
+  </header>
+
+  <!-- Minimalist Bottom HUD -->
+  <footer class="hud-bottom">
+    <div class="hud-themes" title="Select Color Theme">
+      <button class="theme-dot active" data-theme="classic" title="Classic Green" style="--dot-color: #00ff66"></button>
+      <button class="theme-dot" data-theme="cyan" title="Trinity Cyan" style="--dot-color: #00e5ff"></button>
+      <button class="theme-dot" data-theme="crimson" title="Matrix Red" style="--dot-color: #ff3344"></button>
+      <button class="theme-dot" data-theme="amber" title="Zion Amber" style="--dot-color: #ffb700"></button>
+      <button class="theme-dot" data-theme="violet" title="Cyber Violet" style="--dot-color: #d500f9"></button>
+      <button class="theme-dot" data-theme="monochrome" title="Monochrome White" style="--dot-color: #ffffff"></button>
+      <a href="privacy.html" class="hud-privacy" title="Privacy Policy">privacy</a>
+    </div>
+
+    <div class="hud-hints">
+      <span>[space] pause</span>
+      <span class="sep">•</span>
+      <span>[t] theme</span>
+      <span class="sep">•</span>
+      <span>drag to rain</span>
+    </div>
+
+    <div class="hud-tools">
+      <button id="fullscreen-btn" class="hud-icon-btn" title="Toggle Fullscreen">⛶</button>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

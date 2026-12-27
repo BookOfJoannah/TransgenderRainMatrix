@@ -1,0 +1,539 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root_settings"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#000000"
+    android:filterTouchesWhenObscured="true">
+
+    <!-- Pinned Header + Live Preview -->
+    <LinearLayout
+        android:id="@+id/settings_header_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingLeft="24dp"
+        android:paddingRight="24dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="12dp">
+
+        <!-- Glowing Terminal Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:id="@+id/settings_prompt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="&gt;_ "
+                android:textColor="#00FF66"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/share_tech_mono" />
+
+            <TextView
+                android:id="@+id/settings_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Customization"
+                android:textColor="#00FF66"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/share_tech_mono"
+                android:shadowColor="#8000FF66"
+                android:shadowDx="0"
+                android:shadowDy="0"
+                android:shadowRadius="12" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/settings_preview_frame"
+            android:layout_width="match_parent"
+            android:layout_height="128dp"
+            android:padding="1dp">
+
+            <app.matrixrain.MatrixRainView
+                android:id="@+id/settings_preview_rain"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <TextView
+                android:id="@+id/preview_speed_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|end"
+                android:layout_margin="8dp"
+                android:paddingLeft="8dp"
+                android:paddingRight="8dp"
+                android:paddingTop="3dp"
+                android:paddingBottom="3dp"
+                android:background="#B3000000"
+                android:text="LIVE • 1.0x"
+                android:textColor="#00FF66"
+                android:textSize="11sp"
+                android:fontFamily="@font/share_tech_mono" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/settings_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:id="@+id/settings_content_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="24dp"
+            android:paddingRight="24dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="32dp">
+
+        <!-- Color Palette Theme Selector -->
+            <LinearLayout
+                android:id="@+id/palette_row"
+                style="@style/ColorPalette">
+
+                <!-- Classic (Green) -->
+                <FrameLayout
+                    android:id="@+id/btn_theme_classic"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:contentDescription="Classic Green Theme"
+                    android:focusable="true">
+
+                    <View
+                        android:id="@+id/ring_theme_classic"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:layout_gravity="center"
+                        android:visibility="invisible" />
+
+                    <View
+                        android:id="@+id/dot_theme_classic"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:layout_gravity="center" />
+                </FrameLayout>
+
+                <!-- Cyan -->
+                <FrameLayout
+                    android:id="@+id/btn_theme_cyan"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:contentDescription="Cyan Theme"
+                    android:focusable="true">
+
+                    <View
+                        android:id="@+id/ring_theme_cyan"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:layout_gravity="center"
+                        android:visibility="invisible" />
+
+                    <View
+                        android:id="@+id/dot_theme_cyan"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:layout_gravity="center" />
+                </FrameLayout>
+
+                <!-- Crimson -->
+                <FrameLayout
+                    android:id="@+id/btn_theme_crimson"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:contentDescription="Crimson Theme"
+                    android:focusable="true">
+
+                    <View
+                        android:id="@+id/ring_theme_crimson"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:layout_gravity="center"
+                        android:visibility="invisible" />
+
+                    <View
+                        android:id="@+id/dot_theme_crimson"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:layout_gravity="center" />
+                </FrameLayout>
+
+                <!-- Amber -->
+                <FrameLayout
+                    android:id="@+id/btn_theme_amber"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:contentDescription="Amber Theme"
+                    android:focusable="true">
+
+                    <View
+                        android:id="@+id/ring_theme_amber"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:layout_gravity="center"
+                        android:visibility="invisible" />
+
+                    <View
+                        android:id="@+id/dot_theme_amber"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:layout_gravity="center" />
+                </FrameLayout>
+
+                <!-- Violet -->
+                <FrameLayout
+                    android:id="@+id/btn_theme_violet"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:contentDescription="Violet Theme"
+                    android:focusable="true">
+
+                    <View
+                        android:id="@+id/ring_theme_violet"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:layout_gravity="center"
+                        android:visibility="invisible" />
+
+                    <View
+                        android:id="@+id/dot_theme_violet"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:layout_gravity="center" />
+                </FrameLayout>
+
+                <!-- Monochrome -->
+                <FrameLayout
+                    android:id="@+id/btn_theme_monochrome"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:contentDescription="Monochrome Theme"
+                    android:focusable="true">
+
+                    <View
+                        android:id="@+id/ring_theme_monochrome"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:layout_gravity="center"
+                        android:visibility="invisible" />
+
+                    <View
+                        android:id="@+id/dot_theme_monochrome"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:layout_gravity="center" />
+                </FrameLayout>
+
+            </LinearLayout>
+
+            <TextView
+            android:id="@+id/label_palette"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Color Palette"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:fontFamily="@font/share_tech_mono"
+            android:layout_marginBottom="12dp" />
+
+            <!-- Density -->
+            <!--><LinearLayout
+                android:id="@+id/secondpalette"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal">
+
+                <FrameLayout
+                    android:id="@+id/btn_theme_cyan2"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="visible"
+                    tools:visibility="visible">
+
+                    <View
+                        android:id="@+id/ring_theme_cyan2"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:layout_gravity="center"
+                        android:visibility="invisible" />
+
+                    <View
+                        android:id="@+id/dot_theme_cyan2"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:layout_gravity="center" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/SecondColorPalette"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:fontFamily="@font/share_tech_mono"
+                android:text="Second Color"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp" /> </!-->
+
+            <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Glyph Size"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:fontFamily="@font/share_tech_mono" />
+
+            <TextView
+                android:id="@+id/value_density"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="50%"
+                android:textColor="#00FF66"
+                android:textSize="14sp"
+                android:fontFamily="@font/share_tech_mono" />
+        </LinearLayout>
+
+        <SeekBar
+            android:id="@+id/seekbar_density"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"
+            android:max="100"
+            android:progress="50"
+            android:progressTint="#00FF66"
+            android:thumbTint="#00FF66"
+            android:layout_marginTop="0dp"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Speed -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Cascade Speed"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:fontFamily="@font/share_tech_mono" />
+
+            <TextView
+                android:id="@+id/value_speed"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="70% • 1.0x"
+                android:textColor="#00FF66"
+                android:textSize="14sp"
+                android:fontFamily="@font/share_tech_mono" />
+        </LinearLayout>
+
+        <SeekBar
+            android:id="@+id/seekbar_speed"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"
+            android:max="100"
+            android:progress="70"
+            android:progressTint="#00FF66"
+            android:thumbTint="#00FF66"
+            android:layout_marginTop="0dp"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:id="@+id/text_power_save_hint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Battery Saver active — wallpaper runs at 0.5x cadence"
+            android:textColor="#CCFFB700"
+            android:textSize="11sp"
+            android:fontFamily="@font/share_tech_mono"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone" />
+
+        <!-- Section Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#2000FF66"
+            android:layout_marginBottom="20dp" />
+
+        <!-- Features -->
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/switch_second"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:checked="true"
+                android:fontFamily="@font/share_tech_mono"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:text="Trans Mode"
+                android:textColor="#FFFFFF"
+                app:thumbTint="#00FF66"
+                app:trackTint="#4000FF66" />
+
+            <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switch_virus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Red 'Virus' Drops"
+            android:textColor="#FFFFFF"
+            android:fontFamily="@font/share_tech_mono"
+            android:checked="true"
+            app:thumbTint="#00FF66"
+            app:trackTint="#4000FF66"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
+            android:layout_marginBottom="12dp" />
+
+            <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switch_gold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Gold 'Neo' Drops"
+            android:textColor="#FFFFFF"
+            android:fontFamily="@font/share_tech_mono"
+            android:checked="true"
+            app:thumbTint="#00FF66"
+            app:trackTint="#4000FF66"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
+            android:layout_marginBottom="12dp" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switch_messages"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Hidden Messages"
+            android:textColor="#FFFFFF"
+            android:fontFamily="@font/share_tech_mono"
+            android:checked="true"
+            app:thumbTint="#00FF66"
+            app:trackTint="#4000FF66"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
+            android:layout_marginBottom="12dp" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switch_depth"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Background Depth Layer"
+            android:textColor="#FFFFFF"
+            android:fontFamily="@font/share_tech_mono"
+            android:checked="true"
+            app:thumbTint="#00FF66"
+            app:trackTint="#4000FF66"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
+            android:layout_marginBottom="12dp" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switch_glitch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Glitch Effects"
+            android:textColor="#FFFFFF"
+            android:fontFamily="@font/share_tech_mono"
+            android:checked="true"
+            app:thumbTint="#00FF66"
+            app:trackTint="#4000FF66"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
+            android:layout_marginBottom="12dp" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switch_touch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Touch Interaction"
+            android:textColor="#FFFFFF"
+            android:fontFamily="@font/share_tech_mono"
+            android:checked="true"
+            app:thumbTint="#00FF66"
+            app:trackTint="#4000FF66"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Apply Button -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_apply"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Apply Settings"
+            android:textAllCaps="false"
+            android:textColor="#000000"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/share_tech_mono"
+            android:background="@drawable/bg_apply_button"
+            android:stateListAnimator="@null"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="24dp" />
+
+        <LinearLayout
+            android:id="@+id/footer_credits"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:id="@+id/text_footer_credits"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="// SUBSTRATA LABS • v1.0.3"
+                android:textColor="#80FFFFFF"
+                android:textSize="12sp"
+                android:fontFamily="@font/share_tech_mono" />
+        </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
