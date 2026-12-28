@@ -1,4 +1,11 @@
-# Matrix Rain ⚡
+# Transgender Matrix Rain 🏳️‍⚧️
+
+A Transgender fork of the Matrix Rain app by Kushagra Choudhary. Check out the original here:
+**[https://github.com/kushchou/matrixrain]**
+
+This app features a "Transgender mode" switch that, when clicked, will set the matrix to rain the trans colors, as well as adding transgender hidden messages.
+
+### **Warning: This app will likely NOT be consistently maintained. I am an ameteur and know very little about app development and maintenence.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-00ff66.svg?style=flat-square&logo=opensourceinitiative&logoColor=black)](LICENSE)
 [![Android: 7.0+](https://img.shields.io/badge/Android-7.0%2B%20(API%2024%2B)-00ff66.svg?style=flat-square&logo=android&logoColor=black)](app/build.gradle)

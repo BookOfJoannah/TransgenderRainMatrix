@@ -101,7 +101,7 @@ public class RainSimulation {
 
         boolean enableSecond = prefs == null || prefs.isSecondEnabled();
         if (enableSecond) {
-            HIDDEN_WORDS = new String[]{"MATRIX", "SYSTEM", "HACK", "WAKE UP", "NEO", ":3", "TRANSGENDER", "HRT", "ESTROGEN","GAY"};
+            HIDDEN_WORDS = new String[]{"MATRIX", "SYSTEM", "HACK", "WAKE UP", "NEO", ":3", "TRANSGENDER", "HRT", "ESTROGEN","GAY","THEREISSTILLTIME"};
         }
         boolean enableVirus = prefs == null || prefs.isVirusEnabled();
         boolean enableGold = prefs == null || prefs.isGoldEnabled();
