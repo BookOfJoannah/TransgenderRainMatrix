@@ -246,6 +246,9 @@ public class SettingsActivity extends AppCompatActivity {
         sw.setChecked(prefs.getBoolean(key, true));
         sw.setOnCheckedChangeListener((buttonView, isChecked) -> {
             prefs.edit().putBoolean(key, isChecked).apply();
+            if(switchSecond.isChecked()) {
+                selectTheme(RainPreferences.THEME_VIOLET);
+            }
             if (previewRain != null) {
                 previewRain.reloadPreferences();
             }
@@ -305,7 +308,6 @@ public class SettingsActivity extends AppCompatActivity {
             ringDrawable.setColor(Color.TRANSPARENT);
             ringDrawable.setStroke(strokeWidth, palette.glowColor);
             item.ring.setBackground(ringDrawable);
-
             item.btn.setOnClickListener(v -> selectTheme(item.themeKey));
         }
 
@@ -397,9 +399,6 @@ public class SettingsActivity extends AppCompatActivity {
         editor.putInt(RainPreferences.KEY_SPEED, seekSpeed.getProgress());
         editor.putBoolean(RainPreferences.KEY_VIRUS, switchVirus.isChecked());
         editor.putBoolean(RainPreferences.KEY_SECOND, switchSecond.isChecked());
-        if(switchSecond.isChecked()) {
-            editor.putString(RainPreferences.KEY_THEME, RainPreferences.THEME_VIOLET);
-        }
         editor.putBoolean(RainPreferences.KEY_GOLD, switchGold.isChecked());
         editor.putBoolean(RainPreferences.KEY_MESSAGES, switchMessages.isChecked());
         editor.putBoolean(RainPreferences.KEY_DEPTH, switchDepth.isChecked());
