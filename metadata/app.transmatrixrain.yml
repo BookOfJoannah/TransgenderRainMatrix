@@ -1,0 +1,28 @@
+Categories:
+  - Theming
+License: MIT
+AuthorName: BookOfJoannah
+WebSite: https://matrixrain.app/
+SourceCode: https://github.com/BookOfJoannah/TransgenderRainMatrix
+IssueTracker: https://github.com/BookOfJoannah/TransgenderRainMatrix/issues
+
+AutoName: Transgender Matrix Rain
+
+RepoType: git
+Repo: https://github.com/BookOfJoannah/TransgenderRainMatrix.git
+Binaries: https://github.com/BookOfJoannah/TransgenderRainMatrix/releases/download/v%v/app-release.apk
+
+Builds:
+  - versionName: 1.0.0
+    versionCode: 1
+    commit: d60c7144fabe929fa2bb44a8d053375e072aed59
+    subdir: app
+    gradle:
+      - yes
+
+#AllowedAPKSigningKeys: 729fd7d1a3157d4f92c8c0413d2c69a7e06b6175b36cdb13e2981cd90fd5deba
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 1.0.0
+CurrentVersionCode: 1
