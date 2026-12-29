@@ -15,12 +15,12 @@ Binaries: https://github.com/BookOfJoannah/TransgenderRainMatrix/releases/downlo
 Builds:
   - versionName: 1.0.0
     versionCode: 1
-    commit: d60c7144fabe929fa2bb44a8d053375e072aed59
+    commit: 5cf51c46f8f14d7146f03130f742aefbda38136d
     subdir: app
     gradle:
       - yes
 
-#AllowedAPKSigningKeys: 729fd7d1a3157d4f92c8c0413d2c69a7e06b6175b36cdb13e2981cd90fd5deba
+AllowedAPKSigningKeys: 729fd7d1a3157d4f92c8c0413d2c69a7e06b6175b36cdb13e2981cd90fd5deba
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
